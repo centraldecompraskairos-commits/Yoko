@@ -1,0 +1,73 @@
+{
+  "name": "Post",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "slug": {
+      "type": "string",
+      "title": "Slug"
+    },
+    "featured_image": {
+      "type": "string",
+      "title": "Imagem destacada (URL)"
+    },
+    "excerpt": {
+      "type": "string",
+      "title": "Resumo"
+    },
+    "content": {
+      "type": "string",
+      "title": "Conte\u00fado (Markdown)"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categoria"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags"
+    },
+    "author": {
+      "type": "string",
+      "title": "Autor"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de publica\u00e7\u00e3o"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Ativo"
+    }
+  },
+  "required": [
+    "title",
+    "slug"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

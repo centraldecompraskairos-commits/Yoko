@@ -1,0 +1,71 @@
+{
+  "name": "Banner",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "subtitle": {
+      "type": "string",
+      "title": "Subt\u00edtulo"
+    },
+    "cta_text": {
+      "type": "string",
+      "title": "Texto do CTA"
+    },
+    "cta_link": {
+      "type": "string",
+      "title": "Link do CTA"
+    },
+    "image_desktop": {
+      "type": "string",
+      "title": "Imagem desktop"
+    },
+    "image_mobile": {
+      "type": "string",
+      "title": "Imagem mobile"
+    },
+    "order": {
+      "type": "number",
+      "title": "Ordem",
+      "default": 0
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de in\u00edcio"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de fim"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Ativo"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

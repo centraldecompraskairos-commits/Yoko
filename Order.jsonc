@@ -1,0 +1,188 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string",
+      "title": "N\u00famero do pedido"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "customer_email": {
+      "type": "string",
+      "title": "E-mail"
+    },
+    "customer_cpf": {
+      "type": "string",
+      "title": "CPF"
+    },
+    "customer_phone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "cep": {
+      "type": "string",
+      "title": "CEP"
+    },
+    "address": {
+      "type": "string",
+      "title": "Endere\u00e7o"
+    },
+    "number": {
+      "type": "string",
+      "title": "N\u00famero"
+    },
+    "complement": {
+      "type": "string",
+      "title": "Complemento"
+    },
+    "district": {
+      "type": "string",
+      "title": "Bairro"
+    },
+    "city": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "state": {
+      "type": "string",
+      "title": "Estado"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "image": {
+            "type": "string"
+          },
+          "supplier_type": {
+            "type": "string"
+          },
+          "supplier_id": {
+            "type": "string"
+          },
+          "supplier_sku": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "Itens"
+    },
+    "subtotal": {
+      "type": "number",
+      "title": "Subtotal"
+    },
+    "shipping": {
+      "type": "number",
+      "title": "Frete"
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "pago",
+        "processando",
+        "enviado",
+        "entregue",
+        "cancelado"
+      ],
+      "default": "pendente",
+      "title": "Status"
+    },
+    "tracking_code": {
+      "type": "string",
+      "title": "C\u00f3digo de rastreio"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "failed",
+        "refunded"
+      ],
+      "default": "pending",
+      "title": "Status do pagamento"
+    },
+    "payment_method": {
+      "type": "string",
+      "title": "M\u00e9todo de pagamento"
+    },
+    "shipping_method": {
+      "type": "string",
+      "title": "M\u00e9todo de envio"
+    },
+    "has_cj_items": {
+      "type": "boolean",
+      "default": false,
+      "title": "Cont\u00e9m itens CJ"
+    },
+    "has_national_items": {
+      "type": "boolean",
+      "default": false,
+      "title": "Cont\u00e9m itens nacionais"
+    },
+    "fulfillment_status": {
+      "type": "string",
+      "enum": [
+        "nao_iniciado",
+        "enviado_ao_fornecedor",
+        "em_separacao",
+        "despachado"
+      ],
+      "default": "nao_iniciado",
+      "title": "Status do fulfillment"
+    }
+  },
+  "required": [
+    "customer_email",
+    "total"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "FAQ",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "title": "Pergunta"
+    },
+    "answer": {
+      "type": "string",
+      "title": "Resposta"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Pedidos",
+        "Pagamento",
+        "Envio",
+        "Produtos",
+        "Trocas",
+        "Geral"
+      ],
+      "title": "Categoria"
+    },
+    "order": {
+      "type": "number",
+      "title": "Ordem",
+      "default": 0
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Ativo"
+    }
+  },
+  "required": [
+    "question",
+    "answer",
+    "category"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

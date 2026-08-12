@@ -1,0 +1,205 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "short_description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o curta"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "price": {
+      "type": "number",
+      "title": "Pre\u00e7o"
+    },
+    "sale_price": {
+      "type": "number",
+      "title": "Pre\u00e7o promocional"
+    },
+    "cost": {
+      "type": "number",
+      "title": "Custo"
+    },
+    "margin": {
+      "type": "number",
+      "title": "Margem (%)"
+    },
+    "sku": {
+      "type": "string",
+      "title": "SKU"
+    },
+    "internal_code": {
+      "type": "string",
+      "title": "C\u00f3digo interno"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categoria"
+    },
+    "subcategory": {
+      "type": "string",
+      "title": "Subcategoria"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags"
+    },
+    "brand": {
+      "type": "string",
+      "title": "Marca"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Imagens"
+    },
+    "video_url": {
+      "type": "string",
+      "title": "V\u00eddeo (URL)"
+    },
+    "variations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "number"
+          }
+        }
+      },
+      "title": "Varia\u00e7\u00f5es"
+    },
+    "stock": {
+      "type": "number",
+      "title": "Estoque",
+      "default": 0
+    },
+    "min_stock": {
+      "type": "number",
+      "title": "Estoque m\u00ednimo",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "title": "Status"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "title": "Destaque"
+    },
+    "is_new": {
+      "type": "boolean",
+      "default": false,
+      "title": "Lan\u00e7amento"
+    },
+    "on_sale": {
+      "type": "boolean",
+      "default": false,
+      "title": "Promo\u00e7\u00e3o"
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "nacional",
+        "importado"
+      ],
+      "title": "Origem"
+    },
+    "product_type": {
+      "type": "string",
+      "enum": [
+        "cosmetico",
+        "acessorio"
+      ],
+      "title": "Tipo de produto"
+    },
+    "supplier_id": {
+      "type": "string",
+      "title": "Fornecedor (ID)"
+    },
+    "supplier_type": {
+      "type": "string",
+      "enum": [
+        "CJ",
+        "Nacional"
+      ],
+      "title": "Tipo de fornecedor"
+    },
+    "supplier_product_id": {
+      "type": "string",
+      "title": "C\u00f3digo do produto no fornecedor"
+    },
+    "supplier_sku": {
+      "type": "string",
+      "title": "SKU no fornecedor"
+    },
+    "supplier_variant_id": {
+      "type": "string",
+      "title": "ID da variante no fornecedor"
+    },
+    "delivery_days": {
+      "type": "number",
+      "title": "Prazo de entrega (dias)"
+    },
+    "external_order_id": {
+      "type": "string",
+      "title": "ID do pedido externo"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false,
+      "title": "Produto DEMO"
+    }
+  },
+  "required": [
+    "name",
+    "price"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
